@@ -1,12 +1,12 @@
-function Hero() {
+function Hero({ image, tag, title, description, children }) {
   return (
     <section className="relative flex min-h-screen w-full items-center justify-center overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0 overflow-hidden">
         <img
-          src="/img/hero.jpg"
-          alt="Adventure landscape"
-          className="object-conatins h-full w-full scale-105 object-center blur-[2px]"
+          src={image}
+          alt={title}
+          className="h-full w-full scale-105 object-cover object-center blur-[2px]"
         />
       </div>
 
@@ -15,19 +15,13 @@ function Hero() {
 
       {/* Content */}
       <div className="text-primary relative z-10 max-w-4xl px-6 text-center">
-        <p className="text-accent mb-6 font-semibold tracking-[0.4em] uppercase">
-          Adventure Awaits
-        </p>
+        <p className="text-accent mb-6 font-semibold tracking-[0.4em] uppercase">{tag}</p>
 
-        <h1 className="text-5xl font-bold uppercase md:text-7xl">The Adventure Of A Lifetime</h1>
+        <h1 className="text-5xl font-bold uppercase md:text-7xl">{title}</h1>
 
-        <p className="text-primary/90 mt-6 text-lg md:text-2xl">
-          Discover breathtaking destinations and unforgettable journeys.
-        </p>
+        <p className="text-primary/90 mt-6 text-lg md:text-2xl">{description}</p>
 
-        <button className="bg-tertiary hover:bg-tertiary/80 mt-10 rounded-full px-8 py-3 text-lg font-semibold transition">
-          Discover Tours
-        </button>
+        {children && <div className="mt-6">{children}</div>}
       </div>
     </section>
   );

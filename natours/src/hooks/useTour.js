@@ -1,13 +1,14 @@
 import { useQuery } from '@tanstack/react-query';
 import api from '../api/axios';
 
-function useTour(tourId) {
+function useTour(slug) {
   return useQuery({
-    queryKey: ['tour', tourId],
+    queryKey: ['tour', slug],
     queryFn: async () => {
-      const response = await api.get(`/tours/${tourId}`);
+      const response = await api.get(`/tours/slug/${slug}`);
       return response.data;
     },
+    enabled: !!slug, // Only run the query if slug is provided
     staleTime: 1000 * 60 * 5, // 5 minutes
   });
 }
