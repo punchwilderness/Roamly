@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import useLogin from '../hooks/useLogin';
 
@@ -7,8 +7,19 @@ import AuthLayout from '../Components/auth/AuthLayout';
 function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const navigate = useNavigate();
 
-  const { mutate, isPending } = useLogin();
+  const { mutate, isPending } = useLogin({
+    onSuccess: () => {
+      setError('');
+      navigate('/');
+    },
+
+    onError: (error) => {
+      setError(error.response?.data?.message ?? 'Login failed');
+    },
+  });
 
   return (
     <AuthLayout>
@@ -18,13 +29,14 @@ function Login() {
           e.preventDefault();
 
           mutate({
-            email,
+            email: email.trim(),
             password,
           });
         }}
       >
         <input
           type="email"
+          autoComplete="email"
           placeholder="Email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -33,13 +45,17 @@ function Login() {
 
         <input
           type="password"
+          autoComplete="current-password"
           placeholder="Password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           className="text-primary placeholder:text-primary/60 w-full rounded-full bg-white/20 px-5 py-3 outline-none"
         />
 
+        {error && <p className="text-center text-red-500">{error}</p>}
+
         <button
+          type="submit"
           disabled={isPending}
           className="bg-tertiary text-primary w-full rounded-full py-3 font-semibold"
         >

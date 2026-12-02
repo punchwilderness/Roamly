@@ -1,35 +1,83 @@
 import AuthLayout from '../Components/auth/AuthLayout';
 import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { registerUser } from '../api/authApi';
 
 function Register() {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    password: '',
+    passwordConfirm: '',
+  });
+
+  const [error, setError] = useState('');
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      setError('');
+
+      const data = await registerUser(formData);
+
+      console.log('Registered:', data);
+    } catch (err) {
+      console.log(err);
+      setError(err.response?.data?.message || 'Signup failed');
+    }
+  };
   return (
     <AuthLayout>
-      <form className="space-y-5">
+      <form className="space-y-5" onSubmit={handleSubmit}>
         <input
           type="text"
           placeholder="Full Name"
           className="text-primary placeholder:text-primary/60 w-full rounded-full bg-white/20 px-5 py-3 outline-none"
+          name="name"
+          value={formData.name}
+          onChange={handleChange}
         />
 
         <input
           type="email"
           placeholder="Email"
           className="text-primary placeholder:text-primary/60 w-full rounded-full bg-white/20 px-5 py-3 outline-none"
+          name="email"
+          value={formData.email}
+          onChange={handleChange}
         />
 
         <input
           type="password"
           placeholder="Password"
           className="text-primary placeholder:text-primary/60 w-full rounded-full bg-white/20 px-5 py-3 outline-none"
+          name="password"
+          value={formData.password}
+          onChange={handleChange}
         />
 
         <input
           type="password"
           placeholder="Confirm Password"
           className="text-primary placeholder:text-primary/60 w-full rounded-full bg-white/20 px-5 py-3 outline-none"
+          name="passwordConfirm"
+          value={formData.passwordConfirm}
+          onChange={handleChange}
         />
+        {error && <p className="text-center text-red-500">{error}</p>}
 
-        <button className="bg-tertiary text-primary hover:bg-tertiary/80 w-full rounded-full py-3 font-semibold transition">
+        <button
+          type="submit"
+          className="bg-tertiary text-primary hover:bg-tertiary/80 w-full rounded-full py-3 font-semibold transition"
+        >
           Create Account
         </button>
       </form>
