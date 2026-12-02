@@ -84,6 +84,7 @@ app.use(
 app.use(
   cors({
     origin(origin, callback) {
+      console.log('Allowed Origins:', allowedOrigins);
       // Allow requests without an Origin header (Postman, curl, etc.)
       if (!origin || allowedOrigins.includes(origin)) {
         callback(null, true);
