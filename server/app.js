@@ -20,6 +20,12 @@ const reviewRouter = require('./routes/reviewRoutes');
 
 const app = express();
 
+app.use((req, res, next) => {
+  console.log('Incoming Request:', req.method, req.originalUrl);
+  console.log('Origin:', req.headers.origin);
+  next();
+});
+
 // 1) Global MiddleWares
 app.use(
   helmet({
