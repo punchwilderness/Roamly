@@ -12,6 +12,7 @@ function Register() {
   });
 
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -25,6 +26,7 @@ function Register() {
 
     try {
       setError('');
+      setLoading(true);
 
       const data = await registerUser(formData);
 
@@ -32,6 +34,8 @@ function Register() {
     } catch (err) {
       console.log(err);
       setError(err.response?.data?.message || 'Signup failed');
+    } finally {
+      setLoading(false);
     }
   };
   return (
@@ -76,9 +80,12 @@ function Register() {
 
         <button
           type="submit"
-          className="bg-tertiary text-primary hover:bg-tertiary/80 w-full rounded-full py-3 font-semibold transition"
+          disabled={loading}
+          className={`bg-tertiary text-primary w-full rounded-full py-3 font-semibold transition ${
+            loading ? 'cursor-not-allowed opacity-60' : 'hover:bg-tertiary/80'
+          }`}
         >
-          Create Account
+          {loading ? 'Creating Account...' : 'Create Account'}
         </button>
       </form>
 
