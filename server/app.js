@@ -10,6 +10,7 @@ const hpp = require('hpp');
 // eslint-disable-next-line import/no-extraneous-dependencies
 const cors = require('cors');
 const path = require('path');
+const cookieParser = require('cookie-parser');
 
 const AppError = require('./utils/appError');
 const globalErrorHandler = require('./controllers/errorController');
@@ -22,7 +23,7 @@ const app = express();
 const allowedOrigins = [
   'http://localhost:5173', // Vite dev server
   process.env.FRONTEND_URL, // Your deployed frontend
-];
+].filter(Boolean); // Filter out any undefined values
 
 // 1) Global MiddleWares
 app.use(
@@ -57,6 +58,8 @@ app.use('/api', limiter);
 
 // Parese the body to json
 app.use(express.json({ limit: '10kb' }));
+
+app.use(cookieParser());
 
 // Data sanitization against NoSQL query injection
 app.use(mongoSanitize());
