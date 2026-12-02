@@ -12,6 +12,8 @@ const cors = require('cors');
 const path = require('path');
 const cookieParser = require('cookie-parser');
 
+const connectDB = require('./utils/db');
+
 const AppError = require('./utils/appError');
 const globalErrorHandler = require('./controllers/errorController');
 const tourRouter = require('./routes/tourRoutes');
@@ -43,10 +45,7 @@ const allowedOrigins = [
   process.env.FRONTEND_URL, // Your deployed frontend
 ].filter(Boolean); // Filter out any undefined values
 
-const DB = process.env.DATABASE.replace(
-  '<db_password>',
-  process.env.DB_PASSWORD,
-);
+connectDB();
 
 mongoose
   .connect(DB)
