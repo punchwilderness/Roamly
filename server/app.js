@@ -46,6 +46,8 @@ const DB = process.env.DATABASE.replace(
   process.env.DB_PASSWORD,
 );
 
+console.log('Database URL exists:', !!DB);
+
 mongoose
   .connect(DB)
   .then(() => console.log('DB connection successful!'))
