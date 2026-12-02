@@ -1,5 +1,4 @@
 const express = require('express');
-const mongoose = require('mongoose');
 const dotenv = require('dotenv');
 const morgan = require('morgan');
 const rateLimit = require('express-rate-limit');
@@ -46,11 +45,6 @@ const allowedOrigins = [
 ].filter(Boolean); // Filter out any undefined values
 
 connectDB();
-
-mongoose
-  .connect(DB)
-  .then(() => console.log('DB connection successful!'))
-  .catch((err) => console.log('DB ERROR:', err));
 
 const limiter = rateLimit({
   max: 70,
