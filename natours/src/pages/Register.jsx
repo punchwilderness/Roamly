@@ -2,8 +2,10 @@ import AuthLayout from '../Components/auth/AuthLayout';
 import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { registerUser } from '../api/authApi';
+import useAuth from '../hooks/useAuth';
 
 function Register() {
+  const { setUser } = useAuth();
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
     name: '',
@@ -31,7 +33,7 @@ function Register() {
 
       const data = await registerUser(formData);
 
-      console.log('Registered:', data);
+      setUser(data.data.user);
       navigate('/');
     } catch (err) {
       console.log(err);

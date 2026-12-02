@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import useLogin from '../hooks/useLogin';
+import useAuth from '../hooks/useAuth';
 
 import AuthLayout from '../Components/auth/AuthLayout';
 
@@ -8,11 +9,14 @@ function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+
+  const { setUser } = useAuth();
   const navigate = useNavigate();
 
   const { mutate, isPending } = useLogin({
-    onSuccess: () => {
+    onSuccess: (data) => {
       setError('');
+      setUser(data.data.user);
       navigate('/');
     },
 
