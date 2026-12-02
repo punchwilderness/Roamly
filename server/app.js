@@ -27,11 +27,7 @@ app.use((req, res, next) => {
 });
 
 // 1) Global MiddleWares
-app.use(
-  helmet({
-    crossOriginResourcePolicy: false,
-  }),
-);
+
 if (process.env.NODE_ENV === 'development') {
   app.use(morgan('dev'));
 }
@@ -50,15 +46,29 @@ const DB = process.env.DATABASE.replace(
   process.env.DB_PASSWORD,
 );
 
-mongoose.connect(DB).then(() => {
-  console.log('DB connection successful!');
-});
+mongoose
+  .connect(DB)
+  .then(() => console.log('DB connection successful!'))
+  .catch((err) => console.log('DB ERROR:', err));
 
 const limiter = rateLimit({
   max: 70,
   windowMs: 60 * 60 * 10000,
   message: 'Too many request from this IP, please try again in an hour',
 });
+
+app.use(
+  cors({
+    origin: true,
+    credentials: true,
+  }),
+);
+
+app.use(
+  helmet({
+    crossOriginResourcePolicy: false,
+  }),
+);
 
 app.use('/api', limiter);
 
@@ -101,13 +111,6 @@ app.use(
 //     credentials: true,
 //   }),
 // );
-
-app.use(
-  cors({
-    origin: true,
-    credentials: true,
-  }),
-);
 
 // Serving static files
 app.use('/', express.static(path.join(__dirname, 'public')));
