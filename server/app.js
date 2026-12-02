@@ -20,11 +20,6 @@ const reviewRouter = require('./routes/reviewRoutes');
 
 const app = express();
 
-const allowedOrigins = [
-  'http://localhost:5173', // Vite dev server
-  process.env.FRONTEND_URL, // Your deployed frontend
-].filter(Boolean); // Filter out any undefined values
-
 // 1) Global MiddleWares
 app.use(
   helmet({
@@ -38,6 +33,11 @@ if (process.env.NODE_ENV === 'development') {
 if (process.env.NODE_ENV !== 'production') {
   dotenv.config({ path: './config.env' });
 }
+
+const allowedOrigins = [
+  'http://localhost:5173', // Vite dev server
+  process.env.FRONTEND_URL, // Your deployed frontend
+].filter(Boolean); // Filter out any undefined values
 
 const DB = process.env.DATABASE.replace(
   '<db_password>',
