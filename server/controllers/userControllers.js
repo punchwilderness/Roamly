@@ -3,14 +3,16 @@ const catchAsync = require('../utils/catchAsync');
 const AppError = require('../utils/appError');
 const factory = require('./handlerFactory');
 
-exports.getMe = (req, res, next) => {
+exports.getMe = catchAsync(async (req, res) => {
+  const user = await User.findById(req.user.id);
+
   res.status(200).json({
     status: 'success',
     data: {
-      user: req.user,
+      user,
     },
   });
-};
+});
 
 const filterObj = (obj, ...allowedFields) => {
   const newObj = {};

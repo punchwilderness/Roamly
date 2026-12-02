@@ -84,7 +84,7 @@ exports.protect = catchAsync(async (req, res, next) => {
 
   const decoded = await promisify(jwt.verify)(token, process.env.JWT_SECRET);
 
-  const currentUser = await User.findById(decoded.id);
+  const currentUser = await User.findById(decoded.id).select('-password');
   if (!currentUser) {
     return next(
       new AppError('The user belonging to this token no longer exist', 401),
