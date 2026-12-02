@@ -7,7 +7,7 @@ export async function loginUser(credentials) {
 }
 
 export async function registerUser(userData) {
-  const response = await api.post('/users/signup', userData);
+  const response = await api.post('/users/signup', userData, { withCredentials: true });
 
   return response.data;
 }

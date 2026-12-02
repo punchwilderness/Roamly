@@ -1,9 +1,10 @@
 import AuthLayout from '../Components/auth/AuthLayout';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { registerUser } from '../api/authApi';
 
 function Register() {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -31,6 +32,7 @@ function Register() {
       const data = await registerUser(formData);
 
       console.log('Registered:', data);
+      navigate('/');
     } catch (err) {
       console.log(err);
       setError(err.response?.data?.message || 'Signup failed');
