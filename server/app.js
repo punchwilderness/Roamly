@@ -120,6 +120,13 @@ app.use('/api/v1/tours', tourRouter);
 app.use('/api/v1/users', userRouter);
 app.use('/api/v1/reviews', reviewRouter);
 
+app.get('/test', (req, res) => {
+  res.json({
+    status: 'success',
+    message: 'Backend is working',
+  });
+});
+
 app.all('*', (req, res, next) => {
   // const err = new Error(`Can't find ${req.originalUrl} on this server`);
   // err.status = 'fail';
