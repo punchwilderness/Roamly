@@ -20,11 +20,11 @@ const reviewRouter = require('./routes/reviewRoutes');
 
 const app = express();
 
-app.use((req, res, next) => {
-  console.log('Incoming Request:', req.method, req.originalUrl);
-  console.log('Origin:', req.headers.origin);
-  next();
-});
+// app.use((req, res, next) => {
+//   console.log('Incoming Request:', req.method, req.originalUrl);
+//   console.log('Origin:', req.headers.origin);
+//   next();
+// });
 
 // 1) Global MiddleWares
 
@@ -46,8 +46,6 @@ const DB = process.env.DATABASE.replace(
   process.env.DB_PASSWORD,
 );
 
-console.log('Database URL exists:', !!DB);
-
 mongoose
   .connect(DB)
   .then(() => console.log('DB connection successful!'))
@@ -61,7 +59,15 @@ const limiter = rateLimit({
 
 app.use(
   cors({
-    origin: true,
+    origin(origin, callback) {
+      console.log('Allowed Origins:', allowedOrigins);
+      // Allow requests without an Origin header (Postman, curl, etc.)
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error('Not allowed by CORS'));
+      }
+    },
     credentials: true,
   }),
 );
@@ -98,21 +104,6 @@ app.use(
     ],
   }),
 );
-
-// app.use(
-//   cors({
-//     origin(origin, callback) {
-//       console.log('Allowed Origins:', allowedOrigins);
-//       // Allow requests without an Origin header (Postman, curl, etc.)
-//       if (!origin || allowedOrigins.includes(origin)) {
-//         callback(null, true);
-//       } else {
-//         callback(new Error('Not allowed by CORS'));
-//       }
-//     },
-//     credentials: true,
-//   }),
-// );
 
 // Serving static files
 app.use('/', express.static(path.join(__dirname, 'public')));
