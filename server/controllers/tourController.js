@@ -12,6 +12,7 @@ exports.aliasTopTours = (req, res, next) => {
 };
 
 exports.getAllTours = catchAsync(async (req, res) => {
+  console.log('GET ALL TOURS START');
   // Query Execution
   const features = new APIFeatures(Tour.find(), req.query)
     .filter()
