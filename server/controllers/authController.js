@@ -43,7 +43,7 @@ exports.signup = catchAsync(async (req, res) => {
     password: req.body.password,
     passwordConfirm: req.body.passwordConfirm,
     passwordChangedAt: req.body.passwordChangedAt,
-    role: req.body.role,
+    role: 'user',
   });
 
   createSendToken(newUser, 201, res);
@@ -180,7 +180,7 @@ exports.updatePassword = catchAsync(async (req, res, next) => {
   const user = await User.findById(req.user.id).select('+password');
 
   if (!(await user.correctPassword(req.body.passwordCurrent, user.password))) {
-    return next(new AppError('Your current password is in correct.', 401));
+    return next(new AppError('Your current password is incorrect.', 401));
   }
 
   user.password = req.body.password;
