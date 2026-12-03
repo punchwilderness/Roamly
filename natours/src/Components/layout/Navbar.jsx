@@ -29,21 +29,6 @@ function Navbar() {
           <img src="/img/logo.png" alt="Roamly Logo" className="h-10 w-auto" />
         </Link>
 
-        {/* Navigation */}
-        <div className="hidden items-center gap-8 text-white md:flex">
-          <Link to="/tours" className="transition hover:text-green-300">
-            Tours
-          </Link>
-
-          <a href="#about" className="transition hover:text-green-300">
-            About
-          </a>
-
-          <a href="#reviews" className="transition hover:text-green-300">
-            Reviews
-          </a>
-        </div>
-
         {/* Right Side */}
         <div className="hidden items-center gap-4 md:flex">
           {isAuthenticated ? (
